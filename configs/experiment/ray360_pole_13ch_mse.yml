@@ -1,0 +1,21 @@
+# Stage-1 MSE: 360-ray (VacTH polar origin), 13ch.
+model: ray360_pole_13ch
+seeds: [0, 1, 2]
+train:
+  effective_global_batch: 16
+  microbatch_per_rank: 4
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  warmup: 5
+  epochs: 80
+  patience: 80
+  gradient_clip: 1.0
+  point_loss_weight: 0.1
+  lcfs_loss_space: points
+split:
+  path: configs/split_c7.json
+  sha256: 99b762bb6231bbc6834423f5cd0543ee4d0597ae004670a98317acb05d7a704f
+data: {projdb: ProjDB, npz: datasets/NpzGeom}
+eval: {bootstrap_resamples: 10000, bootstrap_seed: 20260820}
+run_name: ray360_pole_13ch_mse

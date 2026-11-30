@@ -1,0 +1,7 @@
+# Unconstrained 32-ray GMAG model (12 external inputs: PF(10) + Ip_ref + antenna shift).
+inherit: base_h0512
+n_rho: 31
+points: true
+lcfs_layout: gmag
+inputs: 12
+antenna_input: gmag

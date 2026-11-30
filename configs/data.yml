@@ -1,0 +1,105 @@
+# Data preparation configuration for prepare_data.py.
+#
+# Relative paths resolve against the repository root. Loading is strict: an
+# unknown or missing key raises an error naming this file and the dotted key.
+
+paths:
+  # raw DCS archives, DCS_archive_<shot>.mat (read-only)
+  dcs_dir: ProjDB/datasets/DCSHeating
+  # raw GMAG equilibria, <shot>.h5 (read-only)
+  gmag_dir: ProjDB/datasets/GMagH5
+  # selection/, MergedH5Gmag/ and NpzGeom/ are written here
+  datasets_dir: ProjDB/datasets
+  # WEST first wall (NICE limiter) for criteria S2, S6, S8
+  wall_file: configs/west_geom/nice/limiter.txt
+
+# DCS scope values matrix: column 0 is the reference, column 3 is the measured value
+dcs_columns: {ref: 0, actual: 3}
+
+selection:
+  # GMAG_BND must be non-zero and sampled faster than this (Hz)
+  bnd_fs_min_hz: 400.0
+  # GMAG_BND sampling rate rounding precision (decimals)
+  fs_decimals: 3
+  # DCS record shorter than this sample count is considered truncated
+  dcs_trunc_min: 1000
+  # Ip reference counts as "on" above ref_thresh + ref_eps (A)
+  ref_thresh: 1.0
+  ref_eps: 1.0e-5
+  # |plateau-normalized reference slope| below this is flat (1/s)
+  flat_threshold: 1.0e-3
+  # shortest flat segment kept (s)
+  min_segment_s: 0.5
+  # measured-Ip percentile and tolerance that refine the flat-top edges
+  q_pct: 20.0
+  q_eps: 1.0e-7
+  # minimum total Ip flat-top duration required to keep a shot (s)
+  flat_top_min_s: 3.0
+
+quality:
+  convex_min: 0.995
+  convex_eps: 1.0e-6
+  wall_tol_cm: 0.5
+  r_span_min: 0.3
+  min_edge_cm: 1.0e-4
+  winding_tol: 1.0e-6
+  # S6: a limited slice's real contact point may sit at most this far inside
+  # the nearer of the fixed wall and the GMAG antenna front (mm)
+  contact_gap_mm: 5.0
+  # S7: a real upper X-point (on the LCFS) must belong to a sustained USN
+  # episode (gaps of at most usn_gap_s bridged) lasting at least usn_min_s,
+  # or lie within usn_near_s of an episode lasting usn_sustained_s, with duty
+  # cycle at least usn_min_duty
+  usn_min_s: 0.05
+  usn_gap_s: 0.05
+  usn_near_s: 0.2
+  usn_sustained_s: 0.5
+  usn_min_duty: 0.5
+  # S8: no real X-point (lower or upper, on the LCFS) may lie more than this far
+  # outside the shifted first wall (mm)
+  xpoint_wall_mm: 5.0
+  # Shot-level filter: drop the entire shot if more than this fraction of its
+  # kept-window slices fail S0-S8
+  max_fail_fraction: 0.30
+
+target:
+  # targets/<node>: (2 * n_points, nt), interleaved R0, Z0, ..., R31, Z31 (m)
+  node: GMAG_BND
+  n_points: 32
+  # Y radii on theta = k * 2 pi / n_angles
+  n_angles: 32
+  # inputs/<center_node>: channels (Rgeom, Zgeom) in mm
+  center_node: GMAG_GEOM
+  center_channels: [0, 1]
+  center_scale: 1.0e-3
+
+# X columns in order; column: actual (measured) or ref (reference)
+inputs:
+  - {name: LHW_real, column: actual, scopes: [PowLH1_scope, PowLH2_scope, PhaLH1_scope, PhaLH2_scope]}
+  - {name: ICRH_phase_real, column: actual, scopes: [PhaIC1_scope, PhaIC2_scope, PhaIC3_scope]}
+  - {name: ICRH_real, column: actual, scopes: [PowIC1_scope, PowIC2_scope, PowIC3_scope]}
+  - {name: Ip_ref, column: ref, scopes: [Ip_scope]}
+  - {name: Ne_real, column: actual, scopes: [REF1_scope]}
+  - {name: PF_real, column: actual, scopes: [IBb_scope, IDb_scope, IEb_scope, IFb_scope, IFh_scope, IEh_scope, IDh_scope, IBh_scope, IXb_scope, IXh_scope]}
+
+# time-encoding columns appended to X: PE[:, 2i] = sin(t / base**(2i / (2 pairs))), PE[:, 2i+1] = cos(...)
+time_pe: {pairs: 5, base: 5.0}
+
+# PF fields: pf_ref / pf_actual in this scope order, ip_ref from ip_scope
+pf:
+  scopes: [IBb_scope, IDb_scope, IEb_scope, IFb_scope, IFh_scope, IEh_scope, IDh_scope, IBh_scope, IXb_scope, IXh_scope]
+  ip_scope: Ip_scope
+
+# S columns: channel of inputs/<node>, times scale
+scalars:
+  - {name: beli, node: GMAG_SHAF, channel: 1, scale: 1.0e-3}
+  - {name: li, node: GMAG_BELI, channel: 5, scale: 1.0e-3}
+
+# geometry points carried to NpzGeom as <name> (nt, len(channels)) in metres
+points:
+  - {name: contact, node: GMAG_CONTACT, channels: [0, 1], scale: 1.0e-3}
+  - {name: xpoints, node: GMAG_POSX, channels: [0, 1, 2, 3], scale: 1.0e-3}
+  - {name: pole, node: GMAG_EXTREM, channels: [8, 9], scale: 1.0e-3}
+
+# meta.json norm: population std floored at std_floor
+norm: {std_floor: 1.0e-7}

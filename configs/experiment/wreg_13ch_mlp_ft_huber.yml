@@ -1,0 +1,23 @@
+# Stage-2 Huber (delta=10 mm) + Chamfer fine-tuning from Stage-1 MSE: Snapshot ResMLP benchmark (13ch, 4-region wall head).
+model: gmag_wreg_13ch_mlp
+seeds: [0, 1, 2]
+train:
+  effective_global_batch: 16
+  microbatch_per_rank: 4
+  optimizer: adamw
+  lr: 3.0e-5
+  weight_decay: 1.0e-5
+  warmup: 2
+  epochs: 30
+  patience: 30
+  gradient_clip: 1.0
+  huber_delta_mm: 10.0
+  point_loss_weight: 0.5
+  anchor_loss_weight: 1.0
+  chamfer_loss_weight: 0.1
+split:
+  path: configs/split_c7.json
+  sha256: 99b762bb6231bbc6834423f5cd0543ee4d0597ae004670a98317acb05d7a704f
+data: {projdb: ProjDB, npz: datasets/NpzGeom}
+eval: {bootstrap_resamples: 10000, bootstrap_seed: 20260820}
+run_name: wreg_13ch_mlp_ft_huber

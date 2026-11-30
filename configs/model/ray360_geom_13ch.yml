@@ -1,0 +1,6 @@
+# Dense 360-ray causal Transformer about geometric centroid (R_geom, Z_geom) + X-points (13 inputs).
+inherit: base_h0512
+points: [xpoint_lower, xpoint_upper]
+inputs: 13
+beli_input: true
+antenna_input: gmag

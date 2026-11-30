@@ -1,0 +1,23 @@
+# Stage-1 MSE: 5 mm wall-band snap, 12ch.
+model: gmag_snap5_12ch
+seeds: [0, 1, 2]
+train:
+  effective_global_batch: 16
+  microbatch_per_rank: 4
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  warmup: 5
+  epochs: 80
+  patience: 80
+  gradient_clip: 1.0
+  gmag_loss_form: mse
+  point_loss_weight: 0.1
+  anchor_loss_weight: 1.0
+  chamfer_loss_weight: 0.0
+split:
+  path: configs/split_c7.json
+  sha256: 99b762bb6231bbc6834423f5cd0543ee4d0597ae004670a98317acb05d7a704f
+data: {projdb: ProjDB, npz: datasets/NpzGeom}
+eval: {bootstrap_resamples: 10000, bootstrap_seed: 20260820}
+run_name: snap5_12ch_mse

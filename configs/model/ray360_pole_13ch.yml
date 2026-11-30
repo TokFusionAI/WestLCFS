@@ -1,0 +1,7 @@
+# Dense 360-ray causal Transformer about VacTH polar origin (R_p, Z_p) + X-points (13 inputs).
+inherit: base_h0512
+points: [xpoint_lower, xpoint_upper]
+inputs: 13
+beli_input: true
+antenna_input: gmag
+lcfs_layout: uniform_pole

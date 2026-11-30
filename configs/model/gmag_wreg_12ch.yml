@@ -1,0 +1,8 @@
+# 32-ray GMAG model with differentiable 4-region wall contact head (12 external inputs).
+inherit: base_h0512
+n_rho: 31
+points: true
+lcfs_layout: gmag
+inputs: 12
+antenna_input: gmag
+contact_head: wall_regions

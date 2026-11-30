@@ -1,0 +1,14 @@
+# Parameter-matched Snapshot ResMLP benchmark (4.78M parameters, zero temporal history).
+inherit: base_h0512
+backbone: mlp
+n_rho: 31
+points: true
+lcfs_layout: gmag
+inputs: 13
+beli_input: true
+antenna_input: gmag
+contact_head: wall_regions
+arch:
+  d_model: 512
+  depth: 9
+  ffn: 512

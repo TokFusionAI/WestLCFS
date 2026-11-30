@@ -1,0 +1,9 @@
+torch>=2.3
+numpy>=1.26
+scipy>=1.11
+h5py>=3.10
+pyyaml>=6.0
+matplotlib>=3.8
+# Optional (required only for TensorRT latency benchmarking in tools/bench_tensorrt_latency.py):
+# tensorrt
+# torch-tensorrt

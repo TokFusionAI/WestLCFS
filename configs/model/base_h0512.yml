@@ -1,0 +1,12 @@
+# Base causal Transformer architecture with 512-step context and time-aware RoPE.
+n_rho: 360
+context: h0512
+inputs: 11              # pf_actual(10) + ip_ref(1)
+score_block: 512
+arch:
+  d_model: 256
+  heads: 8
+  depth: 6
+  ffn: 1024
+  dropout: 0.1
+  pe: rope_time

@@ -1,0 +1,14 @@
+# Parameter-matched 4-layer Causal LSTM benchmark (4.76M parameters).
+inherit: base_h0512
+backbone: lstm
+n_rho: 31
+points: true
+lcfs_layout: gmag
+inputs: 13
+beli_input: true
+antenna_input: gmag
+contact_head: wall_regions
+arch:
+  d_model: 384
+  depth: 4
+  ffn: 384
